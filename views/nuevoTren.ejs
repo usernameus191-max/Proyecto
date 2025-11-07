@@ -1,0 +1,9 @@
+<%- include('partials/header') %>
+  <h2>Nuevo Tren</h2>
+  <form action="/trenes" method="post">
+    <label>Nombre: <input name="nombre" required></label><br>
+    <label>Código: <input name="codigo" required></label><br>
+    <label>Total Asientos: <input name="totalAsientos" type="number" required></label><br>
+    <button type="submit">Crear</button>
+  </form>
+<%- include('partials/footer') %>

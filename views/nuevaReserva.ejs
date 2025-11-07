@@ -1,0 +1,14 @@
+<%- include('partials/header') %>
+  <h2>Nueva Reserva</h2>
+  <form action="/reservas" method="post">
+    <label>Nombre pasajero: <input name="nombrePasajero" required></label><br>
+    <label>Correo: <input name="correo" type="email" required></label><br>
+    <label>Tren:
+      <select name="trenId" required>
+        <% trenes.forEach(t => { %><option value="<%= t._id %>"><%= t.nombre %> (Código: <%= t.codigo %>)</option><% }) %>
+      </select>
+    </label><br>
+    <label>Asiento (número): <input name="asiento" type="number" required></label><br>
+    <button type="submit">Reservar</button>
+  </form>
+<%- include('partials/footer') %>

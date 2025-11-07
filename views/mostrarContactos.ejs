@@ -1,0 +1,25 @@
+<%-include("templates/encabezado.ejs", {titulo: "Mostrar contactos"})%>
+<table>
+    <thead>
+        <tr>
+            <th>Nombre</th>
+            <th>Edad</th>
+            <th>Editar / Borrrar</th>
+        </tr>
+    </thead>
+    <tbody>
+        <% contactosBD.forEach(contacto=>{ %>
+        <tr>
+            <td><%= contacto.nombre %></td>
+            <td><%= contacto.edad %></td>
+            <td>
+                 <a href="/editar/<%= contacto._id%>">Editar /</a>
+                 <a href="/borrar/<%= contacto._id%>">Borrrar</a>
+            </td>
+                </tr>
+        <% }) %>
+        
+    </tbody>
+
+</table>
+<%-include("templates/pie.ejs")%>

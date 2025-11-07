@@ -1,0 +1,21 @@
+<%- include('partials/header') %>
+  <h2>Trenes</h2>
+  <a class="btn" href="/trenes/nuevo">Agregar Tren</a>
+  <table>
+    <tr><th>Nombre</th><th>Código</th><th>Total</th><th>Disponibles</th><th>Acciones</th></tr>
+    <% trenes.forEach(t => { %>
+      <tr>
+        <td><%= t.nombre %></td>
+        <td><%= t.codigo %></td>
+        <td><%= t.totalAsientos %></td>
+        <td><%= t.asientosDisponibles %></td>
+        <td>
+          <a href="/trenes/editar/<%= t._id %>">Editar</a>
+          <form action="/trenes/eliminar/<%= t._id %>" method="post" style="display:inline">
+            <button type="submit">Eliminar</button>
+          </form>
+        </td>
+      </tr>
+    <% }) %>
+  </table>
+<%- include('partials/footer') %>

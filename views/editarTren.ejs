@@ -1,0 +1,8 @@
+<%- include('partials/header') %>
+  <h2>Editar Tren</h2>
+  <form action="/trenes/editar/<%= tren._id %>" method="post">
+    <label>Nombre: <input name="nombre" value="<%= tren.nombre %>" required></label><br>
+    <label>Total Asientos: <input name="totalAsientos" type="number" value="<%= tren.totalAsientos %>" required></label><br>
+    <button type="submit">Guardar</button>
+  </form>
+<%- include('partials/footer') %>

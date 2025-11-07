@@ -1,0 +1,16 @@
+<%- include('partials/header') %>
+  <h2>Editar Reserva</h2>
+  <form action="/reservas/editar/<%= reserva._id %>" method="post">
+    <label>Nombre pasajero: <input name="nombrePasajero" value="<%= reserva.nombrePasajero %>" required></label><br>
+    <label>Correo: <input name="correo" type="email" value="<%= reserva.correo %>" required></label><br>
+    <label>Tren:
+      <select name="trenId" required>
+        <% trenes.forEach(t => { %>
+          <option value="<%= t._id %>" <%= reserva.tren.toString() === t._id.toString() ? 'selected' : '' %>><%= t.nombre %></option>
+        <% }) %>
+      </select>
+    </label><br>
+    <label>Asiento (número): <input name="asiento" type="number" value="<%= reserva.asiento %>" required></label><br>
+    <button type="submit">Guardar</button>
+  </form>
+<%- include('partials/footer') %>
